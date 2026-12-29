@@ -1,0 +1,12 @@
+
+test("R9 a new round starts a new streak", async ({ page }) => {
+  await startTopic(page, "Times tables");
+  await missQuestion(page);
+  await answerCorrectly(page, 4);
+  await missQuestion(page);
+  await answerCorrectly(page, 4); // the round ends on a streak of 4
+  await page.getByRole("button", { name: "Fly again" }).click();
+  await answerCorrectly(page, 1);
+  await page.getByRole("button", { name: "Home" }).click();
+  await expect(earnedBadge(page, "Hot Streak")).toHaveCount(0);
+});

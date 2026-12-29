@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Badges</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SCREEN 1: pick a topic -->
+  <main id="home-screen" class="screen">
+    <h1 id="home-title" tabindex="-1">Math Badges</h1>
+    <p class="lead">Pick a planet. Answer 10 questions to land on it!</p>
+
+    <div class="planets">
+      <button type="button" class="topic" data-topic="addsub">
+        <span class="planet orange" aria-hidden="true">+ −</span>
+        <span class="topic-name">Add and subtract</span>
+        <span class="topic-detail">Numbers up to 100</span>
+      </button>
+      <button type="button" class="topic" data-topic="tables">
+        <span class="planet pink" aria-hidden="true">×</span>
+        <span class="topic-name">Times tables</span>
+        <span class="topic-detail">Tables 1 to 15</span>
+      </button>
+      <button type="button" class="topic" data-topic="bigmult">
+        <span class="planet green" aria-hidden="true">123×</span>
+        <span class="topic-name">Big multiplying</span>
+        <span class="topic-detail">3-digit numbers</span>
+      </button>
+      <button type="button" class="topic" data-topic="division">
+        <span class="planet blue" aria-hidden="true">÷</span>
+        <span class="topic-name">Division</span>
+        <span class="topic-detail">Tables 1 to 10</span>
+      </button>
+      <button type="button" class="topic" data-topic="primes">
+        <span class="planet yellow" aria-hidden="true">2 3 5</span>
+        <span class="topic-name">Prime or composite</span>
+        <span class="topic-detail">Numbers 2 to 50</span>
+      </button>
+    </div>
+
+    <h2>My badges</h2>
+    <ul id="badge-shelf" class="badge-shelf"></ul>
+  </main>
+
+  <!-- SCREEN 2: answer questions -->
+  <main id="quiz-screen" class="screen" hidden>
+    <div class="quiz-top">
+      <button type="button" id="quit-button" class="small-button">Home</button>
+      <p id="progress-text"></p>
+      <p id="streak-text"></p>
+    </div>
+
+    <!-- The rocket moves one stop for each finished question -->
+    <div class="flight" aria-hidden="true">
+      <div class="flight-line"></div>
+      <div id="rocket" class="rocket">
+        <svg viewBox="0 0 64 40" width="64" height="40">
+          <path d="M14 20 L0 12 L5 20 L0 28 Z" fill="#ffd23c"/>
+          <path d="M14 10 L24 0 L32 9 Z M14 30 L24 40 L32 31 Z" fill="#ff5fa2"/>
+          <path d="M12 9 H38 Q56 10 64 20 Q56 30 38 31 H12 Z" fill="#fff"/>
+          <circle cx="40" cy="20" r="6" fill="#35c8ff" stroke="#12277a" stroke-width="3"/>
+        </svg>
+      </div>
+      <div id="destination" class="planet destination"></div>
+    </div>
+
+    <form id="answer-form" class="card" novalidate autocomplete="off">
+      <div class="question-side">
+        <h2 id="question" class="question" tabindex="-1"></h2>
+        <input id="answer-input" class="answer-input" type="text" inputmode="none"
+               maxlength="6" aria-label="Your answer" aria-describedby="feedback">
+        <p id="feedback" class="feedback" role="status"></p>
+      </div>
+
+      <div class="answer-side">
+        <div id="keypad" class="keypad" role="group" aria-label="Number pad">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-key="clear" class="key-word">Clear</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="back" class="key-word" aria-label="Delete last number">⌫</button>
+        </div>
+
+        <div id="choices" class="choices" hidden>
+          <button type="button" data-choice="prime">Prime</button>
+          <button type="button" data-choice="composite">Composite</button>
+        </div>
+
+        <button type="submit" id="action-button" class="big-button">Check</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- SCREEN 3: round finished -->
+  <main id="results-screen" class="screen" hidden>
+    <div class="card results-card">
+      <h2 id="results-title" tabindex="-1"></h2>
+      <p id="results-score" class="results-score"></p>
+      <p id="results-detail"></p>
+      <div id="review" hidden>
+        <h3>Worth another look</h3>
+        <ul id="review-list" class="review-list"></ul>
+      </div>
+      <div class="results-buttons">
+        <button type="button" id="again-button" class="big-button">Fly again</button>
+        <button type="button" id="home-button" class="big-button plain">Pick another planet</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pops up when a badge is earned -->
+  <dialog id="badge-dialog" aria-labelledby="badge-dialog-title">
+    <h2 id="badge-dialog-title">You earned a badge!</h2>
+    <ul id="new-badges" class="badge-shelf"></ul>
+    <button type="button" id="badge-close" class="big-button">Hooray!</button>
+  </dialog>
+
+  <noscript><p class="lead">Math Badges needs JavaScript turned on.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
