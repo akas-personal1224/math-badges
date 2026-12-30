@@ -14,6 +14,8 @@ Make 10 minutes of math practice feel like a game for an 8-year-old.
 | R6 | Hot Streak is earned by 5 correct in a row | Yes |
 | R7 | Perfect Round is earned by 10 out of 10 | Yes |
 | R8 | Badges are still there after a refresh | Yes |
+| R9 | Take a break after 1.5 minutes and lock the app for use | Yes |
+| R10 | Add a timer at the right top corner of the page | Yes |
 
 ## Not in version 1
 Logins, ads, or collecting any personal information.
